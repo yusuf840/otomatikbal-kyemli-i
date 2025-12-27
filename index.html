@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akıllı Balık Yemliği</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Giriş Ekranı -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-background">
+            <div class="bubble bubble-1"></div>
+            <div class="bubble bubble-2"></div>
+            <div class="bubble bubble-3"></div>
+            <div class="bubble bubble-4"></div>
+            <div class="bubble bubble-5"></div>
+        </div>
+        
+        <div class="login-content">
+            <div class="login-card">
+                <div class="logo-container">
+                    <div class="logo-circle">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="60" height="60">
+                            <path d="M20 50 Q30 30, 50 30 T80 50 Q70 70, 50 70 T20 50" fill="white"/>
+                            <circle cx="65" cy="40" r="3" fill="#4A90E2"/>
+                            <path d="M15 50 L5 45 L5 55 Z" fill="white"/>
+                        </svg>
+                    </div>
+                </div>
+                
+                <div class="login-header">
+                    <h1>Akıllı Balık Yemliği</h1>
+                    <p>Balıklarınızı uzaktan besleyin</p>
+                </div>
+                
+                <div class="login-form">
+                    <div class="form-field">
+                        <label for="passwordInput">Parola</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon-left">🔒</span>
+                            <input type="password" id="passwordInput" placeholder="Parolanızı giriniz" autocomplete="off">
+                        </div>
+                    </div>
+                    
+                    <button id="loginBtn" class="login-button">
+                        <span class="button-text">Giriş Yap</span>
+                        <span class="button-arrow">→</span>
+                    </button>
+                    
+                    <div id="loginError" class="login-error"></div>
+                </div>
+                
+                <div class="login-footer">
+                    <p>🐟 ESP32 Tabanlı IoT Sistemi</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ana Kontrol Ekranı -->
+    <div id="mainScreen" class="main-screen hidden">
+        <header>
+            <h1>🐟 Balık Yemliği Kontrol</h1>
+            <button id="logoutBtn" class="btn-logout">Çıkış</button>
+        </header>
+
+        <div class="container">
+            <!-- Durum Kartı -->
+            <div class="card status-card">
+                <div class="card-header">
+                    <h2>📊 Cihaz Durumu</h2>
+                    <span id="connectionStatus" class="status-badge offline">Bağlantı Bekleniyor</span>
+                </div>
+                <div class="status-info">
+                    <div class="info-item">
+                        <span class="info-label">Son Yemleme:</span>
+                        <span id="lastFeedTime" class="info-value">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Cihaz Durumu:</span>
+                        <span id="deviceStatus" class="info-value">Hazır</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manuel Yemleme Kartı -->
+            <div class="card manual-feed-card">
+                <div class="card-header">
+                    <h2>🎯 Manuel Yemleme</h2>
+                </div>
+                <div class="manual-controls">
+                    <div class="amount-control">
+                        <label for="manualAmount">Yemleme Miktarı: <span id="manualAmountValue">5</span></label>
+                        <input type="range" id="manualAmount" min="1" max="10" value="5" class="slider">
+                        <div class="slider-labels">
+                            <span>Az</span>
+                            <span>Orta</span>
+                            <span>Çok</span>
+                        </div>
+                    </div>
+                    <button id="manualFeedBtn" class="btn btn-primary btn-large">
+                        <span class="btn-icon">🍽️</span>
+                        Şimdi Yemle
+                    </button>
+                </div>
+            </div>
+
+            <!-- Otomatik Yemleme Programı -->
+            <div class="card schedule-card">
+                <div class="card-header">
+                    <h2>⏰ Yemleme Programı</h2>
+                </div>
+                
+                <div class="add-schedule-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="scheduleTime">Saat</label>
+                            <input type="time" id="scheduleTime" value="08:00">
+                        </div>
+                        <div class="form-group">
+                            <label for="scheduleAmount">Miktar</label>
+                            <input type="number" id="scheduleAmount" min="1" max="10" value="5">
+                        </div>
+                        <button id="addScheduleBtn" class="btn btn-secondary">
+                            <span class="btn-icon">➕</span>
+                            Ekle
+                        </button>
+                    </div>
+                </div>
+
+                <div id="scheduleList" class="schedule-list">
+                    <!-- Programlar buraya eklenecek -->
+                </div>
+
+                <p class="schedule-info">💡 Cihaz otomatik olarak belirlenen saatlerde yemleme yapacaktır.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 Akıllı Balık Yemliği - ESP32 Tabanlı IoT Sistemi</p>
+        </footer>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>
